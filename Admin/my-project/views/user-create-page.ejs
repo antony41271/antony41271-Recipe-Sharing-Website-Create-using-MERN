@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>
+    Recipe Hub —
+    <% if (recipes && recipes.length > 0 && recipes[0].creatorName) { %>
+      <%= recipes[0].creatorName %>'s Recipes
+    <% } else { %>
+      User Recipes
+    <% } %>
+  </title>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
+
+    :root {
+      --bg1: #0f2027;
+      --bg2: #203a43;
+      --bg3: #2c5364;
+      --accent1: #00e5ff;
+      --accent2: #0077ff;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--bg1), var(--bg2), var(--bg3));
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 40px 20px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 1000px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 8px 40px rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(15px);
+      animation: fadeIn 1s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Navbar */
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo {
+      width: 45px;
+      height: 45px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent1), var(--accent2));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #002;
+      font-weight: 700;
+    }
+
+    .app-name {
+      font-weight: 600;
+      font-size: 18px;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .back-btn {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .back-btn:hover {
+      background: var(--accent1);
+      color: #000;
+      transform: scale(1.05);
+    }
+
+    /* Title */
+    h1 {
+      margin: 10px 0;
+      font-size: 20px;
+    }
+
+    .subtitle {
+      font-size: 13px;
+      color: #cfeeff;
+      margin-bottom: 10px;
+    }
+
+    /* Table */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    thead {
+      background: linear-gradient(90deg, var(--accent1), var(--accent2));
+      color: #000;
+    }
+
+    th, td {
+      padding: 12px 15px;
+      text-align: left;
+    }
+
+    th {
+      font-weight: 600;
+    }
+
+    tr:nth-child(even) {
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    tr:hover {
+      background: rgba(255, 255, 255, 0.1);
+      transition: 0.3s;
+    }
+
+    td img {
+      width: 100px;
+      height: 70px;
+      border-radius: 8px;
+      object-fit: cover;
+      box-shadow: 0 0 10px rgba(0, 255, 255, 0.2);
+    }
+
+    .empty-row td {
+      text-align: center;
+      padding: 20px;
+      color: #cfeeff;
+      font-size: 14px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      text-align: center;
+      transition: 0.3s;
+      cursor: pointer;
+    }
+
+    .btn-detail {
+      background: linear-gradient(90deg, var(--accent1), var(--accent2));
+      color: #002;
+    }
+
+    .btn-detail:hover {
+      box-shadow: 0 0 15px var(--accent1);
+      transform: scale(1.05);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      table, thead, tbody, th, td, tr {
+        display: block;
+      }
+      thead { display: none; }
+      tr {
+        margin-bottom: 15px;
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 10px;
+        padding: 10px;
+      }
+      td {
+        padding: 10px 0;
+        display: flex;
+        justify-content: space-between;
+        border: none;
+      }
+      td::before {
+        content: attr(data-label);
+        font-weight: 600;
+        color: var(--accent1);
+        margin-right: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <!-- Navbar -->
+    <nav class="navbar">
+      <div class="brand">
+        <div class="logo">RH</div>
+        <div>
+          <div class="app-name">Recipe Hub</div>
+          <div style="font-size:12px;color:#cfeeff;">
+            User Recipe Collection
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-actions">
+        <a href="/userlist" class="back-btn">← Back to User List</a>
+        <a href="/home" class="back-btn">Home</a>
+      </div>
+    </nav>
+
+    <!-- Content -->
+    <section>
+      <h1>
+        <% if (recipes && recipes.length > 0 && recipes[0].creatorName) { %>
+          <%= recipes[0].creatorName %>'s Created Recipes
+        <% } else { %>
+          User's Created Recipes
+        <% } %>
+      </h1>
+      <div class="subtitle">
+        Total recipes: <%= recipes ? recipes.length : 0 %>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Recipe Name</th>
+            <th>Image</th>
+            <th>Details</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% if (recipes && recipes.length > 0) { %>
+            <% recipes.forEach(function(recipe) { %>
+              <tr>
+                <td data-label="Recipe Name"><%= recipe.recipeName %></td>
+                <td data-label="Image">
+                  <% if (recipe.image) { %>
+                    <img src="<%= recipe.image %>" alt="<%= recipe.recipeName %>">
+                  <% } else { %>
+                    N/A
+                  <% } %>
+                </td>
+                <td data-label="Details">
+                  <a href="/detail/<%= recipe._id %>" class="btn btn-detail">View</a>
+                </td>
+              </tr>
+            <% }); %>
+          <% } else { %>
+            <tr class="empty-row">
+              <td colspan="3">No recipes found for this user.</td>
+            </tr>
+          <% } %>
+        </tbody>
+      </table>
+    </section>
+  </div>
+</body>
+</html>

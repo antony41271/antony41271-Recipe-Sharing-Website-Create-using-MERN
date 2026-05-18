@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Recipe Hub — Home</title>
+
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap");
+
+    :root {
+      --bg-1: #071019;
+      --bg-2: #11202a;
+      --card: #071921;
+      --accent1: #00e5ff;
+      --accent2: #0077ff;
+      --text-light: #eaf7ff;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      width: 100vw;
+      overflow-x: hidden;
+      background: radial-gradient(circle at top left, var(--bg-2), var(--bg-1));
+      color: var(--text-light);
+    }
+
+    .card {
+      width: 100%;
+      min-height: 100vh;
+      background: linear-gradient(135deg, rgba(7, 25, 33, 0.95), rgba(7, 16, 25, 0.98));
+      padding: 20px 28px;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo {
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--accent1), var(--accent2));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #001018;
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .app-name {
+      font-weight: 600;
+      font-size: 22px;
+    }
+
+    .brand-subtitle {
+      font-size: 13px;
+      color: #9fd7ff;
+    }
+
+    .nav-search {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      background: #0a2733;
+      border-radius: 12px;
+      padding: 9px 14px;
+      margin: 0 16px;
+      border: 1px solid rgba(0, 229, 255, 0.25);
+      min-width: 260px;
+    }
+
+    .nav-search input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      outline: none;
+      color: var(--text-light);
+      font-size: 15px;
+    }
+
+    .nav-search input::placeholder {
+      color: #7fb6d4;
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .button {
+      background: linear-gradient(90deg, var(--accent1), var(--accent2));
+      color: #001018;
+      padding: 9px 16px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .button:hover {
+      transform: translateY(-1px) scale(1.03);
+      box-shadow: 0 0 16px rgba(0, 229, 255, 0.4);
+    }
+
+    /* CONTENT HEADINGS */
+    .content {
+      width: 100%;
+    }
+
+    h1 {
+      font-size: 26px;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      font-size: 15px;
+      margin-bottom: 20px;
+      color: #a8ddff;
+    }
+
+    /* TABLE */
+    .table-wrapper {
+      width: 100%;
+      background: #071921;
+      border-radius: 16px;
+      border: 1px solid rgba(0, 229, 255, 0.18);
+      overflow: hidden;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 18px;        /* BIGGER TEXT */
+    }
+
+    thead {
+      background: linear-gradient(90deg, var(--accent1), var(--accent2));
+      color: #001018;
+    }
+
+    th,
+    td {
+      padding: 18px 20px;      /* BIGGER ROW HEIGHT */
+      text-align: left;
+    }
+
+    th {
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    tbody tr:nth-child(even) {
+      background: #091f2a;
+    }
+
+    tbody tr:nth-child(odd) {
+      background: #081822;
+    }
+
+    tbody tr:hover {
+      background: #0c2835;
+      transition: background 0.25s ease;
+    }
+
+    td img {
+      width: 140px;            /* BIGGER IMAGE */
+      height: 100px;
+      border-radius: 12px;
+      object-fit: cover;
+      box-shadow: 0 0 12px rgba(0, 229, 255, 0.35);
+      border: 1px solid rgba(0, 229, 255, 0.4);
+    }
+
+    td a {
+      color: var(--accent1);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    td a:hover {
+      text-decoration: underline;
+      color: #ffffff;
+    }
+
+    .empty-row td {
+      text-align: center;
+      padding: 26px;
+      font-size: 18px;
+      color: #9fd7ff;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 992px) {
+      .card {
+        padding: 16px 18px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .navbar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+      }
+
+      .nav-search {
+        margin: 0;
+        order: 2;
+      }
+
+      .nav-actions {
+        order: 3;
+        justify-content: flex-start;
+      }
+
+      .button {
+        font-size: 13px;
+        padding: 8px 14px;
+      }
+
+      h1 {
+        font-size: 24px;
+      }
+
+      table {
+        font-size: 17px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .card {
+        padding: 14px 12px;
+      }
+
+      .logo {
+        width: 44px;
+        height: 44px;
+        font-size: 18px;
+      }
+
+      .app-name {
+        font-size: 19px;
+      }
+
+      th,
+      td {
+        padding: 14px 12px;
+      }
+
+      td img {
+        width: 110px;
+        height: 80px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card">
+    <!-- NAVBAR -->
+    <nav class="navbar">
+      <div class="brand">
+        <div class="logo">RH</div>
+        <div>
+          <div class="app-name">Recipe Hub</div>
+          <div class="brand-subtitle">Discover &amp; monitor recipes</div>
+        </div>
+      </div>
+
+      <!-- Search form -> GET /home?search=... -->
+      <form class="nav-search" action="/home" method="GET">
+        <input
+          type="text"
+          name="search"
+          placeholder="Search recipes, creators..."
+          value="<%= search || '' %>"
+        />
+      </form>
+
+      <div class="nav-actions">
+        <a href="/mostviewed" class="button">Most View</a>
+        <a href="/userlist" class="button">User List</a>
+        <a href="/logout" class="button">Logout</a>
+      </div>
+    </nav>
+
+    <!-- CONTENT -->
+    <section class="content">
+      <h1>Popular Recipes</h1>
+      <div class="subtitle">
+        Showing latest recipes
+        <% if (search) { %>
+          for "<%= search %>"
+        <% } %>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Recipe Name</th>
+              <th>Creator</th>
+              <th>Image</th>
+              <th>Details</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% if (recipes && recipes.length > 0) { %>
+              <% recipes.forEach(function(recipe) { %>
+                <tr>
+                  <td><%= recipe.recipeName %></td>
+                  <td>
+                    <% if (recipe.creatorName) { %>
+                      <%= recipe.creatorName %>
+                    <% } else if (recipe.creatorId && recipe.creatorId.Username) { %>
+                      <%= recipe.creatorId.Username %>
+                    <% } else { %>
+                      Unknown
+                    <% } %>
+                  </td>
+                  <td>
+                    <% if (recipe.image) { %>
+                      <img src="<%= recipe.image %>" alt="<%= recipe.recipeName %>" />
+                    <% } else { %>
+                      N/A
+                    <% } %>
+                  </td>
+                  <td>
+                    <a href="/detail/<%= recipe._id %>">View</a>
+                  </td>
+                </tr>
+              <% }); %>
+            <% } else { %>
+              <tr class="empty-row">
+                <td colspan="4">
+                  No recipes found
+                  <% if (search) { %>
+                    for "<%= search %>"
+                  <% } %>.
+                </td>
+              </tr>
+            <% } %>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

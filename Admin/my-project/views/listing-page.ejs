@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Recipe Hub — User List</title>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
+
+    :root {
+      --bg1: #0f2027;
+      --bg2: #203a43;
+      --bg3: #2c5364;
+      --accent1: #00e5ff;
+      --accent2: #0077ff;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--bg1), var(--bg2), var(--bg3));
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 40px 20px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 1000px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 8px 40px rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(15px);
+      animation: fadeIn 1s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Navbar */
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo {
+      width: 45px;
+      height: 45px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent1), var(--accent2));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #002;
+      font-weight: 700;
+    }
+
+    .app-name {
+      font-weight: 600;
+      font-size: 18px;
+    }
+
+    .back-btn {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .back-btn:hover {
+      background: var(--accent1);
+      color: #000;
+      transform: scale(1.05);
+    }
+
+    /* Search bar */
+    .top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    h1 {
+      margin-bottom: 5px;
+      font-size: 20px;
+    }
+
+    .search-form {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 6px 10px;
+    }
+
+    .search-form input {
+      border: none;
+      background: transparent;
+      outline: none;
+      color: #fff;
+      font-size: 14px;
+      min-width: 180px;
+    }
+
+    .search-form input::placeholder {
+      color: #cfeeff;
+    }
+
+    .search-btn {
+      border: none;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: linear-gradient(90deg, var(--accent1), var(--accent2));
+      color: #002;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    /* Table */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    thead {
+      background: linear-gradient(90deg, var(--accent1), var(--accent2));
+      color: #000;
+    }
+
+    th, td {
+      padding: 12px 15px;
+      text-align: left;
+    }
+
+    th {
+      font-weight: 600;
+    }
+
+    tr:nth-child(even) {
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    tr:hover {
+      background: rgba(255, 255, 255, 0.1);
+      transition: 0.3s;
+    }
+
+    .empty-row td {
+      text-align: center;
+      padding: 20px;
+      color: #cfeeff;
+      font-size: 14px;
+    }
+
+    /* Buttons inside table */
+    .btn {
+      display: inline-block;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      text-align: center;
+      transition: 0.3s;
+      cursor: pointer;
+      margin: 2px;
+      border: none;
+    }
+
+    .btn-view {
+      background: linear-gradient(90deg, var(--accent1), var(--accent2));
+      color: #002;
+    }
+
+    .btn-view:hover {
+      box-shadow: 0 0 15px var(--accent1);
+      transform: scale(1.05);
+    }
+
+    .btn-block {
+      background: rgba(255, 0, 0, 0.8);
+      color: #fff;
+    }
+
+    .btn-block:hover {
+      background: #ff4d4d;
+      transform: scale(1.05);
+    }
+
+    .btn-unblock {
+      background: rgba(0, 255, 150, 0.8);
+      color: #002;
+    }
+
+    .btn-unblock:hover {
+      background: #00ffaa;
+      transform: scale(1.05);
+    }
+
+    /* Pagination */
+    .pagination {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin-top: 25px;
+      flex-wrap: wrap;
+    }
+
+    .page {
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.05);
+      color: #cfeeff;
+      text-decoration: none;
+      font-weight: 600;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: 0.3s;
+    }
+
+    .page:hover {
+      background: var(--accent1);
+      color: #000;
+    }
+
+    .page.active {
+      background: linear-gradient(90deg, var(--accent1), var(--accent2));
+      color: #002;
+      box-shadow: 0 0 10px var(--accent1);
+    }
+
+    .page.disabled {
+      opacity: 0.4;
+      pointer-events: none;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      table, thead, tbody, th, td, tr {
+        display: block;
+      }
+      thead {
+        display: none;
+      }
+      tr {
+        margin-bottom: 15px;
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 10px;
+        padding: 10px;
+      }
+      td {
+        padding: 10px 0;
+        display: flex;
+        justify-content: space-between;
+        border: none;
+      }
+      td::before {
+        content: attr(data-label);
+        font-weight: 600;
+        color: var(--accent1);
+        margin-right: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <!-- NAVBAR -->
+    <nav class="navbar">
+      <div class="brand">
+        <div class="logo">RH</div>
+        <div>
+          <div class="app-name">Recipe Hub</div>
+          <div style="font-size:12px;color:#cfeeff;">User Management</div>
+        </div>
+      </div>
+
+      <a href="/home" class="back-btn">← Back to Home</a>
+    </nav>
+
+    <!-- TOP ROW: Title + Search -->
+    <div class="top-row">
+      <div>
+        <h1>User List</h1>
+        <div style="font-size:13px;color:#cfeeff;">
+          <% if (search) { %>
+            Showing results for "<%= search %>"
+          <% } else { %>
+            All registered users
+          <% } %>
+        </div>
+      </div>
+
+      <form class="search-form" method="GET" action="/userlist">
+        <input
+          type="text"
+          name="search"
+          placeholder="Search by username..."
+          value="<%= search || '' %>"
+        />
+        <button type="submit" class="search-btn">Search</button>
+      </form>
+    </div>
+
+    <!-- CONTENT -->
+    <section>
+      <table>
+        <thead>
+          <tr>
+            <th>User Name</th>
+            <th>No. of Recipes</th>
+            <th>All Recipes</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% if (users && users.length > 0) { %>
+            <% users.forEach(function(user) { %>
+              <tr>
+                <td data-label="User Name"><%= user.Username || 'Unknown' %></td>
+                <td data-label="No. of Recipes"><%= user.recipeCount || 0 %></td>
+                <td data-label="All Recipes">
+                  <a href="/userrecipe/<%= user._id %>" class="btn btn-view">View Recipes</a>
+                </td>
+                <td data-label="Actions">
+                  <% if (user.isblock) { %>
+                    <a href="/unblock/<%= user._id %>" class="btn btn-unblock">Unblock</a>
+                  <% } else { %>
+                    <a href="/block/<%= user._id %>" class="btn btn-block">Block</a>
+                  <% } %>
+                </td>
+              </tr>
+            <% }); %>
+          <% } else { %>
+            <tr class="empty-row">
+              <td colspan="4">
+                No users found
+                <% if (search) { %> for "<%= search %>"<% } %>.
+              </td>
+            </tr>
+          <% } %>
+        </tbody>
+      </table>
+
+      <!-- Pagination -->
+      <% if (totalPages && totalPages > 1) { %>
+        <div class="pagination">
+          <!-- Prev -->
+          <% if (currentPage > 1) { %>
+            <a
+              class="page"
+              href="/userlist?page=<%= currentPage - 1 %><% if (search) { %>&search=<%= search %><% } %>"
+            >&laquo;</a>
+          <% } else { %>
+            <span class="page disabled">&laquo;</span>
+          <% } %>
+
+          <!-- Page numbers -->
+          <% for (let i = 1; i <= totalPages; i++) { %>
+            <a
+              class="page <%= i === currentPage ? 'active' : '' %>"
+              href="/userlist?page=<%= i %><% if (search) { %>&search=<%= search %><% } %>"
+            ><%= i %></a>
+          <% } %>
+
+          <!-- Next -->
+          <% if (currentPage < totalPages) { %>
+            <a
+              class="page"
+              href="/userlist?page=<%= currentPage + 1 %><% if (search) { %>&search=<%= search %><% } %>"
+            >&raquo;</a>
+          <% } else { %>
+            <span class="page disabled">&raquo;</span>
+          <% } %>
+        </div>
+      <% } %>
+    </section>
+  </div>
+</body>
+</html>
